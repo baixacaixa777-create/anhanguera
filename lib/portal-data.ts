@@ -318,7 +318,7 @@ export function publicacaoDoDiploma(
   const base = isoDate(certificado?.data_emissao) || isoDate(aluno.data_conclusao)
   if (!base) return ''
   const iso = addDaysIso(base, 5)
-  return iso <= hojeSaoPaulo() ? brDate(iso) : ''
+  return brDate(iso)
 }
 
 export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRow | null) {
