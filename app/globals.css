@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --anhanguera-orange: #ff6b00;
+    --anhanguera-blue: #1f6fe5;
+    --anhanguera-dark: #111111;
+    --anhanguera-light: #f3f3f3;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+    font-family: 'Manrope', Arial, Helvetica, sans-serif;
+  }
+}
+
+@layer components {
+  .aluno-card {
+    @apply bg-white border border-gray-300 rounded-12 p-6 mt-6 flex flex-wrap gap-6 items-start;
+  }
+
+  .foto-3x4 img {
+    @apply w-32 h-40 object-cover border-2 border-anhanguera-orange bg-gray-200 rounded-md shadow-sm;
+  }
+
+  .status-badge {
+    @apply text-xs font-bold uppercase px-3 py-1 rounded-full text-white whitespace-nowrap;
+  }
+
+  .badge-aprovado {
+    @apply bg-green-700;
+  }
+
+  .badge-pendente {
+    @apply bg-amber-500;
+  }
+
+  .carometro-barra {
+    @apply bg-gray-100 rounded-full h-2.5 overflow-hidden;
+  }
+
+  .carometro-preenchimento {
+    @apply bg-anhanguera-blue h-full rounded-full transition-all duration-500;
+  }
+
+  .btn-primary {
+    @apply bg-anhanguera-blue text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-600 transition-colors;
+  }
+
+  .btn-outline {
+    @apply border border-gray-300 text-gray-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors;
+  }
+
+  .validador-card {
+    @apply bg-white border border-gray-300 rounded-12 p-6 mt-6 shadow-sm;
+  }
+
+  .valido {
+    @apply border-green-700 bg-green-50;
+  }
+
+  .invalido {
+    @apply border-red-600 bg-red-50;
+  }
+
+  .chip-valido {
+    @apply px-3 py-1 rounded-full text-xs font-bold text-white bg-green-700 uppercase tracking-wider;
+  }
+
+  .chip-invalido {
+    @apply px-3 py-1 rounded-full text-xs font-bold text-white bg-red-600 uppercase tracking-wider;
+  }
+
+  .admin-input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-anhanguera-blue focus:border-transparent outline-none text-sm;
+  }
+
+  .admin-label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+}

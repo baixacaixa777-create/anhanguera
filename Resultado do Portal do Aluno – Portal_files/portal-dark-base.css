@@ -1,0 +1,410 @@
+
+.sedtec-portal {
+  --sedtec-p-blue: #e36f0b;
+  --sedtec-p-blue-deep: #6f2700;
+  --sedtec-p-red: #ef233c;
+  --sedtec-p-ink: #f7fbff;
+  --sedtec-p-muted: #b9c7df;
+  --sedtec-p-line: rgba(174, 205, 255, .18);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  color: var(--sedtec-p-ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(8,115,255,.25), transparent 30%),
+    radial-gradient(circle at 88% 92%, rgba(239,35,60,.18), transparent 28%),
+    linear-gradient(145deg, #06142d 0%, #071b3c 48%, #040d1d 100%);
+}
+.sedtec-portal * { box-sizing: border-box; }
+.sedtec-shell { max-width: 1280px; margin: 0 auto; padding: 34px; }
+
+.sedtec-panel,
+.sedtec-card,
+.sedtec-sidebar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(16,42,86,.94), rgba(8,25,55,.92));
+  border: 1px solid var(--sedtec-p-line);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.34);
+  backdrop-filter: blur(14px);
+}
+.sedtec-panel::before,
+.sedtec-card::before,
+.sedtec-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+}
+.sedtec-panel { padding: 30px; }
+.sedtec-panel-centered { max-width: 640px; margin: 4vh auto; }
+.sedtec-sidebar { padding: 24px; min-width: 280px; }
+
+.sedtec-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #d7e7ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.sedtec-brand::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sedtec-p-blue), #ffb56b);
+  box-shadow: 0 0 16px rgba(8,115,255,.9);
+}
+.sedtec-muted { color: var(--sedtec-p-muted); line-height: 1.6; }
+
+.sedtec-error {
+  margin-bottom: 16px;
+  padding: 13px 15px;
+  color: #ffd7dc;
+  background: rgba(111,13,28,.55);
+  border: 1px solid rgba(255,95,116,.45);
+  border-radius: 13px;
+}
+
+.sedtec-portal input,
+.sedtec-portal select,
+.sedtec-portal textarea {
+  width: 100%;
+  margin: 8px 0 18px;
+  padding: 15px 16px;
+  color: #101828;
+  background: rgba(255,255,255,.98);
+  border: 1px solid rgba(185,209,245,.55);
+  border-radius: 13px;
+  outline: 0;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+}
+.sedtec-portal input:focus,
+.sedtec-portal select:focus,
+.sedtec-portal textarea:focus {
+  border-color: var(--sedtec-p-blue);
+  box-shadow: 0 0 0 4px rgba(8,115,255,.18);
+}
+
+.sedtec-btn,
+.sedtec-portal button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 14px 19px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--sedtec-p-blue), #b94700);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  box-shadow: 0 12px 24px rgba(8,115,255,.24);
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.sedtec-btn:hover,
+.sedtec-portal button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 16px 28px rgba(8,115,255,.3);
+}
+.sedtec-btn-secondary {
+  background: linear-gradient(135deg, #183867, #0d2448);
+  box-shadow: none;
+}
+.sedtec-btn.is-disabled { opacity: .58; pointer-events: auto; }
+
+.sedtec-meta-grid,
+.sedtec-grid { display: grid; gap: 16px; }
+.sedtec-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.sedtec-meta-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 20px; }
+.sedtec-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.sedtec-card { padding: 21px; transition: transform .16s ease, border-color .16s ease; }
+.sedtec-card:hover { transform: translateY(-2px); border-color: rgba(96,165,250,.38); }
+.sedtec-layout { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 20px; }
+.sedtec-valid { margin: 4px 0 10px; color: #e7f1ff; font-size: 19px; font-weight: 800; }
+.sedtec-code { margin-bottom: 18px; color: #c9d8f4; font-size: 14px; word-break: break-word; }
+.sedtec-actions { display: grid; gap: 10px; margin-bottom: 16px; }
+
+.sedtec-grid label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--sedtec-p-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sedtec-grid span {
+  display: block;
+  min-height: 50px;
+  padding: 13px 14px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(173,208,255,.13);
+  border-radius: 13px;
+}
+.sedtec-preview-note { color: var(--sedtec-p-muted); font-size: 13px; }
+.sedtec-preview-block { margin-top: 24px; }
+.sedtec-preview-frame {
+  width: 100%;
+  min-height: 1120px;
+  background: #fff;
+  border: 1px solid var(--sedtec-p-line);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+}
+
+@media (max-width: 980px) {
+  .sedtec-layout { grid-template-columns: 1fr; }
+  .sedtec-grid, .sedtec-meta-grid, .sedtec-cards { grid-template-columns: 1fr; }
+  .sedtec-shell { padding: 20px; }
+  .sedtec-preview-frame { min-height: 820px; }
+}
+@media (max-width: 540px) {
+  .sedtec-shell { padding: 14px; }
+  .sedtec-panel, .sedtec-card, .sedtec-sidebar { border-radius: 17px; }
+  .sedtec-panel { padding: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sedtec-portal *, .sedtec-portal *::before, .sedtec-portal *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+
+/* SEDTEC 9.3 — Professional public portal */
+:root {
+  --pa-accent: #4f8cff;
+  --pa-accent-strong: #2f6fe4;
+  --pa-success: #31b874;
+  --pa-danger: #ef5d6f;
+  --pa-panel: rgba(13, 24, 45, .88);
+  --pa-panel-soft: rgba(21, 36, 64, .72);
+  --pa-border: rgba(255,255,255,.11);
+  --pa-text: #f8fbff;
+  --pa-muted: #aebbd0;
+  --pa-shadow: 0 28px 70px rgba(0,0,0,.34);
+}
+
+.pa-shell {
+  min-height: min(760px, calc(100vh - 32px));
+  border: 1px solid var(--pa-border);
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 10%, rgba(79,140,255,.22), transparent 30%),
+    radial-gradient(circle at 92% 92%, rgba(49,184,116,.12), transparent 26%),
+    linear-gradient(145deg, #091326 0%, #101f3b 52%, #0a152a 100%);
+  box-shadow: var(--pa-shadow);
+}
+
+.pa-card,
+.pa-result-card,
+.pa-document-card {
+  border: 1px solid var(--pa-border);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(25,42,73,.92), rgba(12,24,45,.94));
+  box-shadow: 0 16px 44px rgba(0,0,0,.22);
+  backdrop-filter: blur(18px);
+}
+
+.pa-title,
+.pa-card h1,
+.pa-card h2,
+.pa-result-card h1,
+.pa-result-card h2 {
+  letter-spacing: -.025em;
+  color: var(--pa-text);
+}
+
+.pa-subtitle,
+.pa-muted,
+.pa-card p {
+  color: var(--pa-muted);
+  line-height: 1.65;
+}
+
+.pa-input,
+.pa-card input,
+.pa-card select {
+  min-height: 50px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 12px;
+  background: rgba(4,12,27,.58);
+  color: var(--pa-text);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.18);
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.pa-input:focus,
+.pa-card input:focus,
+.pa-card select:focus {
+  border-color: var(--pa-accent);
+  background: rgba(7,18,38,.82);
+  box-shadow: 0 0 0 4px rgba(79,140,255,.18);
+  outline: none;
+}
+
+.pa-button,
+.pa-card button,
+.pa-card .button {
+  min-height: 48px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--pa-accent), var(--pa-accent-strong));
+  color: #fff;
+  font-weight: 750;
+  box-shadow: 0 10px 24px rgba(47,111,228,.24);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.pa-button:hover,
+.pa-card button:hover,
+.pa-card .button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px rgba(47,111,228,.32);
+}
+
+.pa-button:active,
+.pa-card button:active {
+  transform: translateY(0);
+}
+
+.pa-alert,
+.pa-message {
+  border-radius: 12px;
+  border: 1px solid var(--pa-border);
+}
+
+.pa-document-card {
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.pa-document-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(79,140,255,.4);
+  box-shadow: 0 20px 46px rgba(0,0,0,.28);
+}
+
+.pa-shell :focus-visible {
+  outline: 3px solid rgba(79,140,255,.5);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .pa-shell {
+    min-height: auto;
+    border-radius: 20px;
+  }
+
+  .pa-card,
+  .pa-result-card,
+  .pa-document-card {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-shell *,
+  .pa-shell *::before,
+  .pa-shell *::after {
+    transition-duration: .001ms !important;
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* SEDTEC v9.6.5 — identidade laranja do portal público */
+:root {
+  --sedtec-p-blue: #d96508;
+  --sedtec-p-blue-deep: #6f2700;
+}
+
+.sedtec-portal,
+.sedtec-portal-shell {
+  --sedtec-p-blue: #d96508;
+  --sedtec-p-blue-deep: #6f2700;
+}
+
+.sedtec-portal .button,
+.sedtec-portal button,
+.sedtec-portal input[type="submit"],
+.sedtec-portal-shell .button,
+.sedtec-portal-shell button,
+.sedtec-portal-shell input[type="submit"] {
+  color: #fff;
+  background: linear-gradient(135deg, #d96508, #a84000);
+  border-color: #843000;
+}
+
+.sedtec-portal .button:hover,
+.sedtec-portal button:hover,
+.sedtec-portal input[type="submit"]:hover,
+.sedtec-portal-shell .button:hover,
+.sedtec-portal-shell button:hover,
+.sedtec-portal-shell input[type="submit"]:hover {
+  background: linear-gradient(135deg, #ec791a, #b94700);
+}
+
+.sedtec-portal input:focus,
+.sedtec-portal select:focus,
+.sedtec-portal textarea:focus,
+.sedtec-portal-shell input:focus,
+.sedtec-portal-shell select:focus,
+.sedtec-portal-shell textarea:focus {
+  border-color: #d96508;
+  box-shadow: 0 0 0 4px rgba(217,101,8,.16);
+}
+
+
+
+/* SEDTEC v9.6.6 — paleta pública alinhada à nova arte */
+:root {
+  --sedtec-p-blue: #ea580c;
+  --sedtec-p-blue-deep: #0f172a;
+}
+
+.sedtec-portal,
+.sedtec-portal-shell {
+  --sedtec-p-blue: #ea580c;
+  --sedtec-p-blue-deep: #0f172a;
+}
+
+.sedtec-portal .button,
+.sedtec-portal button,
+.sedtec-portal input[type="submit"],
+.sedtec-portal-shell .button,
+.sedtec-portal-shell button,
+.sedtec-portal-shell input[type="submit"] {
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #c2410c);
+  border-color: #9a3412;
+}
+
+.sedtec-portal .button:hover,
+.sedtec-portal button:hover,
+.sedtec-portal input[type="submit"]:hover,
+.sedtec-portal-shell .button:hover,
+.sedtec-portal-shell button:hover,
+.sedtec-portal-shell input[type="submit"]:hover {
+  background: linear-gradient(135deg, #fb923c, #d9480f);
+}
+
+.sedtec-portal input:focus,
+.sedtec-portal select:focus,
+.sedtec-portal textarea:focus,
+.sedtec-portal-shell input:focus,
+.sedtec-portal-shell select:focus,
+.sedtec-portal-shell textarea:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249,115,22,.16);
+}
