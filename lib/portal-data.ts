@@ -310,15 +310,14 @@ export function progressoDoDiploma(
   return { percentual, texto: `${percentual}% conclu\u00eddo` }
 }
 
-// Data de publicacao no DOU: programada para emissao + 5 dias.
+// Data de publicacao: quando o certificado entrou no sistema (data de emissao).
 export function publicacaoDoDiploma(
   aluno: AlunoRow,
   certificado?: CertificadoRow | null
 ): string {
   const base = isoDate(certificado?.data_emissao) || isoDate(aluno.data_conclusao)
   if (!base) return ''
-  const iso = addDaysIso(base, 5)
-  return brDate(iso)
+  return brDate(base)
 }
 
 export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRow | null) {
