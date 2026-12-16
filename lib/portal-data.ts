@@ -269,12 +269,43 @@ export function historicoDoDiploma(
     .sort((a, b) => a.iso.localeCompare(b.iso))
 }
 
+const PERCENTUAIS_ETAPA: Record<string, number> = {
+  'Conclu\u00eddo': 90,
+  Criado: 92,
+  Emitido: 95,
+  Ativo: 98,
+  Publicado: 100,
+}
+
+// Andamento da documentacao: sobe conforme as etapas programadas sao concluidas.
+export function progressoDoDiploma(
+  aluno: AlunoRow,
+  certificado?: CertificadoRow | null
+): { percentual: number; texto: string } {
+  const eventos = historicoDoDiploma(aluno, certificado)
+  let percentual = 75
+  for (const evento of eventos) {
+    const valor = PERCENTUAIS_ETAPA[evento.status]
+    if (typeof valor === 'number' && valor > percentual) percentual = valor
+  }
+  return { percentual, texto: `${percentual}% conclu\u00eddo` }
+}
+
+// Data de publicacao no DOU: programada para emissao + 5 dias.
+export function publicacaoDoDiploma(
+  aluno: AlunoRow,
+  certificado?: CertificadoRow | null
+): string {
+  const base = isoDate(certificado?.data_emissao) || isoDate(aluno.data_conclusao)
+  if (!base) return ''
+  const iso = addDaysIso(base, 5)
+  return iso <= hojeSaoPaulo() ? brDate(iso) : ''
+}
+
 export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRow | null) {
   const conclusao = brDate(aluno.data_conclusao)
-  const emissao = certificado?.data_emissao
-    ? brDate(certificado.data_emissao)
-    : conclusao
-  const ano = (conclusao || emissao).slice(-4)
+  const publicacao = publicacaoDoDiploma(aluno, certificado)
+  const ano = (conclusao || publicacao).slice(-4)
 
   return {
     aluno: {
@@ -300,7 +331,7 @@ export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRo
       numero_registro: aluno.matricula ?? '',
       status_documentacao: 'Aprovado',
       ano,
-      publicacao: emissao,
+      publicacao,
       codigo_validacao: certificado?.codigo ?? '',
       pdf: '/certificado.pdf',
       xml: '',

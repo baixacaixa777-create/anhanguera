@@ -25,6 +25,12 @@
         document.getElementById('alunoNascimento').textContent = data.aluno.data_nascimento.split('-').reverse().join('/');
         document.getElementById('alunoNascimentoRow').style.display = 'block';
       }
+      if(data.progresso){
+        const barra = document.querySelector('.pa-portal-selecao .carometro-preenchimento');
+        const texto = document.querySelector('.pa-portal-selecao .carometro-texto');
+        if(barra) barra.style.width = data.progresso.percentual + '%';
+        if(texto) texto.textContent = data.progresso.percentual + '% concluído';
+      }
       cards.innerHTML = '';
       data.documentacoes.forEach(function(doc){
         const div = document.createElement('div');

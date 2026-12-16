@@ -4,6 +4,8 @@ import {
   buscarAlunoPorCpf,
   buscarCertificadoPorCpf,
   normalizeCpf,
+  progressoDoDiploma,
+  publicacaoDoDiploma,
 } from '@/lib/portal-data'
 
 export const dynamic = 'force-dynamic'
@@ -41,12 +43,13 @@ export async function GET(request: Request) {
       {
         id: certificado?.codigo ?? aluno.matricula ?? aluno.id,
         curso_formacao: aluno.curso ?? 'Documenta\u00e7\u00e3o',
-        publicacao: brDate(certificado?.data_emissao ?? aluno.data_conclusao),
+        publicacao: publicacaoDoDiploma(aluno, certificado),
         ano: (brDate(aluno.data_conclusao) || brDate(certificado?.data_emissao)).slice(-4),
         url: certificado
           ? `/validar/${encodeURIComponent(certificado.codigo)}`
           : `/validar/${digits}`,
       },
     ],
+    progresso: progressoDoDiploma(aluno, certificado),
   })
 }

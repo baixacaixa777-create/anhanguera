@@ -115,6 +115,27 @@ if (fs.existsSync(resultadoJs)) {
   fs.writeFileSync(resultadoJs, patched, 'utf8')
 }
 
+// barra de andamento dinamica na Selecao (avanca conforme a agenda)
+const selecaoJs = path.join(
+  pub,
+  'Sele\u00e7\u00e3o de Documenta\u00e7\u00e3o \u2013 Portal_files',
+  'selecao.js'
+)
+if (fs.existsSync(selecaoJs)) {
+  const src = fs.readFileSync(selecaoJs, 'utf8')
+  const patched = src.replace(
+    "cards.innerHTML = '';",
+    `if(data.progresso){
+        const barra = document.querySelector('.pa-portal-selecao .carometro-preenchimento');
+        const texto = document.querySelector('.pa-portal-selecao .carometro-texto');
+        if(barra) barra.style.width = data.progresso.percentual + '%';
+        if(texto) texto.textContent = data.progresso.percentual + '% conclu\u00eddo';
+      }
+      cards.innerHTML = '';`
+  )
+  fs.writeFileSync(selecaoJs, patched, 'utf8')
+}
+
 // ---------- 2. Gera os HTML ----------
 function toStatic(html) {
   let out = html
