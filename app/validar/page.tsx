@@ -88,7 +88,7 @@ export default async function ValidarPage({
               </span>
             </div>
 
-            {erro ? (
+            {erro || !certificado ? (
               <p className="text-gray-700">
                 Não foi encontrado um certificado com este código.
               </p>
