@@ -12,6 +12,17 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/portal.html' },
+        { source: '/resultado', destination: '/resultado.html' },
+        { source: '/validar', destination: '/validar.html' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
+  },
 }
 
 module.exports = nextConfig

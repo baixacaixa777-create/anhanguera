@@ -1,0 +1,213 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+
+export function normalizeCpf(value: unknown): string {
+  return String(value ?? '').replace(/\D/g, '')
+}
+
+export function formatCpf(value: unknown): string {
+  const digits = normalizeCpf(value)
+  if (digits.length !== 11) return String(value ?? '')
+  return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`
+}
+
+export function brDate(value?: string | null): string {
+  if (!value) return ''
+  const raw = String(value).slice(0, 10)
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw)
+  if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(raw)) return raw
+  return String(value)
+}
+
+export function isoDate(value?: string | null): string {
+  if (!value) return ''
+  const raw = String(value).slice(0, 10)
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw
+  const br = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(raw)
+  if (br) return `${br[3]}-${br[2]}-${br[1]}`
+  return raw
+}
+
+function getClient(): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) return null
+  try {
+    return createClient(url, key, { auth: { persistSession: false } })
+  } catch {
+    return null
+  }
+}
+
+export interface AlunoRow {
+  id: string
+  nome: string
+  cpf: string
+  data_nascimento?: string | null
+  idade?: string | null
+  nome_mae?: string | null
+  sexo?: string | null
+  matricula?: string | null
+  curso?: string | null
+  data_inicio?: string | null
+  data_conclusao?: string | null
+  carga_horaria?: string | null
+  unidade?: string | null
+  foto_url?: string | null
+}
+
+export interface CertificadoRow {
+  id: string
+  codigo: string
+  nome_aluno: string
+  cpf: string
+  curso: string
+  data_emissao?: string | null
+  status: string
+}
+
+// Aluno de demonstracao: usado enquanto o cadastro nao existe no Supabase.
+export const ALUNO_DEMO: AlunoRow = {
+  id: 'guilherme-paes-badan',
+  nome: 'GUILHERME PAES BADAN',
+  cpf: '364.870.248-30',
+  data_nascimento: '1987-09-02',
+  idade: '39 anos',
+  nome_mae: 'MARCIA RODRIGUES PAES BADAN',
+  sexo: 'Masculino',
+  matricula: '2024001234',
+  curso: 'ENGENHARIA EL\u00c9TRICA',
+  data_inicio: '2021-02-07',
+  data_conclusao: '2026-12-10',
+  carga_horaria: '3.600 horas',
+  unidade: 'Anhanguera \u2013 Taquaral / Campinas \u2013 SP',
+  foto_url: null,
+}
+
+export const CERTIFICADO_DEMO: CertificadoRow = {
+  id: 'cert-demo-000123',
+  codigo: 'CERT-2026-000123',
+  nome_aluno: ALUNO_DEMO.nome,
+  cpf: ALUNO_DEMO.cpf,
+  curso: 'ENGENHARIA EL\u00c9TRICA',
+  data_emissao: '2026-12-10T12:00:00.000Z',
+  status: 'valido',
+}
+
+export async function listarAlunos(): Promise<AlunoRow[]> {
+  const supabase = getClient()
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('alunos')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error || !data) return []
+  return data as AlunoRow[]
+}
+
+export async function buscarAlunoPorCpf(cpf: unknown): Promise<AlunoRow | null> {
+  const alvo = normalizeCpf(cpf)
+  if (!alvo) return null
+  const alunos = await listarAlunos()
+  const encontrado = alunos.find((a) => normalizeCpf(a.cpf) === alvo)
+  if (encontrado) return encontrado
+  if (alvo === normalizeCpf(ALUNO_DEMO.cpf)) return ALUNO_DEMO
+  return null
+}
+
+export async function buscarAlunoPorId(id: string): Promise<AlunoRow | null> {
+  const termo = String(id ?? '').trim()
+  if (!termo) return null
+
+  const supabase = getClient()
+  if (supabase) {
+    const { data } = await supabase.from('alunos').select('*').eq('id', termo).maybeSingle()
+    if (data) return data as AlunoRow
+  }
+
+  const porCpf = await buscarAlunoPorCpf(termo)
+  if (porCpf) return porCpf
+
+  const alunos = await listarAlunos()
+  const porNome = alunos.find((a) => a.id === termo)
+  return porNome ?? null
+}
+
+export async function buscarCertificado(codigo: unknown): Promise<CertificadoRow | null> {
+  const alvo = String(codigo ?? '').trim().toUpperCase()
+  if (!alvo) return null
+
+  const supabase = getClient()
+  if (supabase) {
+    const { data } = await supabase
+      .from('certificados')
+      .select('*')
+      .ilike('codigo', alvo)
+      .maybeSingle()
+    if (data) return data as CertificadoRow
+    const todos = await supabase.from('certificados').select('*')
+    const achado = (todos.data as CertificadoRow[] | null)?.find(
+      (c) => String(c.codigo).toUpperCase() === alvo
+    )
+    if (achado) return achado
+  }
+
+  if (alvo === CERTIFICADO_DEMO.codigo) return CERTIFICADO_DEMO
+  return null
+}
+
+export async function buscarCertificadoPorCpf(cpf: unknown): Promise<CertificadoRow | null> {
+  const alvo = normalizeCpf(cpf)
+  if (!alvo) return null
+
+  const supabase = getClient()
+  if (supabase) {
+    const { data } = await supabase.from('certificados').select('*')
+    const achado = (data as CertificadoRow[] | null)?.find((c) => normalizeCpf(c.cpf) === alvo)
+    if (achado) return achado
+  }
+
+  if (alvo === normalizeCpf(CERTIFICADO_DEMO.cpf)) return CERTIFICADO_DEMO
+  return null
+}
+
+export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRow | null) {
+  const conclusao = brDate(aluno.data_conclusao)
+  const emissao = certificado?.data_emissao
+    ? brDate(certificado.data_emissao)
+    : conclusao
+  const ano = (conclusao || emissao).slice(-4)
+
+  return {
+    aluno: {
+      nome: aluno.nome,
+      cpf: formatCpf(aluno.cpf),
+      nascimento: brDate(aluno.data_nascimento),
+      rg: '',
+      mae: aluno.nome_mae ?? '',
+      pai: 'N\u00e3o informado',
+      naturalidade: 'Campinas - SP',
+      instituicao: 'Faculdade Anhanguera de S\u00e3o Paulo',
+    },
+    documentacao: {
+      curso_portal: aluno.curso ?? '',
+      curso_documento: aluno.curso ?? '',
+      instituicao: 'Faculdade Anhanguera de S\u00e3o Paulo',
+      tipo_formacao: 'Superior',
+      tipo_documento: 'Diploma',
+      matricula: aluno.matricula ?? '',
+      data_inicio: brDate(aluno.data_inicio),
+      data_conclusao: conclusao,
+      data_colacao_grau: conclusao,
+      numero_registro: aluno.matricula ?? '',
+      status_documentacao: 'Aprovado',
+      ano,
+      publicacao: emissao,
+      codigo_validacao: certificado?.codigo ?? '',
+      pdf: '/certificado.pdf',
+      xml: '',
+      bloquear_pdf: false,
+      bloquear_xml: true,
+    },
+  }
+}

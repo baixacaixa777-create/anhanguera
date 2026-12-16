@@ -1,0 +1,52 @@
+import { NextResponse } from 'next/server'
+import {
+  brDate,
+  buscarAlunoPorCpf,
+  buscarCertificadoPorCpf,
+  normalizeCpf,
+} from '@/lib/portal-data'
+
+export const dynamic = 'force-dynamic'
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url)
+  const digits = normalizeCpf(searchParams.get('cpf'))
+
+  if (digits.length !== 11) {
+    return NextResponse.json(
+      { success: false, message: 'Informe um CPF v\u00e1lido.' },
+      { status: 400 }
+    )
+  }
+
+  const aluno = await buscarAlunoPorCpf(digits)
+  if (!aluno) {
+    return NextResponse.json(
+      { success: false, message: 'CPF n\u00e3o encontrado.' },
+      { status: 404 }
+    )
+  }
+
+  const certificado = await buscarCertificadoPorCpf(aluno.cpf)
+  const cpfMascarado = `***.${digits.slice(3, 6)}.${digits.slice(6, 9)}-**`
+
+  return NextResponse.json({
+    success: true,
+    aluno: {
+      nome: aluno.nome,
+      cpf_mascarado: cpfMascarado,
+      data_nascimento: aluno.data_nascimento ?? '',
+    },
+    documentacoes: [
+      {
+        id: certificado?.codigo ?? aluno.matricula ?? aluno.id,
+        curso_formacao: aluno.curso ?? 'Documenta\u00e7\u00e3o',
+        publicacao: brDate(certificado?.data_emissao ?? aluno.data_conclusao),
+        ano: (brDate(aluno.data_conclusao) || brDate(certificado?.data_emissao)).slice(-4),
+        url: certificado
+          ? `/validar?cert=${encodeURIComponent(certificado.codigo)}`
+          : `/resultado?documentacao=${digits}`,
+      },
+    ],
+  })
+}
