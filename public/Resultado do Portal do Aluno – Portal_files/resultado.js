@@ -57,7 +57,6 @@
   async function load(){
     const id = qs('documentacao');
     if(!id){
-      alert(PA_PORTAL.errorMessage);
       return;
     }
     try{

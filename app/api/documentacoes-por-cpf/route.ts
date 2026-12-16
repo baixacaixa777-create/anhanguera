@@ -44,8 +44,8 @@ export async function GET(request: Request) {
         publicacao: brDate(certificado?.data_emissao ?? aluno.data_conclusao),
         ano: (brDate(aluno.data_conclusao) || brDate(certificado?.data_emissao)).slice(-4),
         url: certificado
-          ? `/validar?cert=${encodeURIComponent(certificado.codigo)}`
-          : `/resultado?documentacao=${digits}`,
+          ? `/validar/${encodeURIComponent(certificado.codigo)}`
+          : `/validar/${digits}`,
       },
     ],
   })

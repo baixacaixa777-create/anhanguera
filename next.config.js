@@ -12,12 +12,19 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // rota antiga do diploma
+      { source: '/resultado', destination: '/validar', permanent: false },
+    ]
+  },
   async rewrites() {
     return {
       beforeFiles: [
         { source: '/', destination: '/portal.html' },
-        { source: '/resultado', destination: '/resultado.html' },
-        { source: '/validar', destination: '/validar.html' },
+        { source: '/selecao', destination: '/selecao.html' },
+        { source: '/validar', destination: '/diploma.html' },
+        { source: '/validar/:codigo', destination: '/diploma.html?documentacao=:codigo' },
       ],
       afterFiles: [],
       fallback: [],

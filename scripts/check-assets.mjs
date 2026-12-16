@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const pub = path.join(process.cwd(), 'public')
-const pages = ['portal.html', 'resultado.html', 'validar.html']
+const pages = ['portal.html', 'diploma.html', 'selecao.html']
 const missing = []
 
 for (const page of pages) {

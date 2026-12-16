@@ -20,7 +20,7 @@ export async function GET(
   return NextResponse.json({
     success: true,
     message: 'C\u00f3digo de valida\u00e7\u00e3o encontrado com sucesso!',
-    redirect_url: `/validar?cert=${encodeURIComponent(certificado.codigo)}`,
+    redirect_url: `/validar/${encodeURIComponent(certificado.codigo)}`,
     documento: {
       codigo_validacao: certificado.codigo,
       nome_aluno: certificado.nome_aluno,

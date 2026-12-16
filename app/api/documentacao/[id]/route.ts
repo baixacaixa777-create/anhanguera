@@ -1,9 +1,5 @@
 import { NextResponse } from 'next/server'
-import {
-  buscarAlunoPorId,
-  buscarCertificadoPorCpf,
-  documentacaoDoAluno,
-} from '@/lib/portal-data'
+import { documentacaoDoAluno, resolverDocumentacao } from '@/lib/portal-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,16 +7,15 @@ export async function GET(
   _request: Request,
   { params }: { params: { id: string } }
 ) {
-  const aluno = await buscarAlunoPorId(decodeURIComponent(params.id || ''))
-  if (!aluno) {
+  const resolvido = await resolverDocumentacao(decodeURIComponent(params.id || ''))
+  if (!resolvido) {
     return NextResponse.json(
       { success: false, message: 'Documenta\u00e7\u00e3o n\u00e3o encontrada.' },
       { status: 404 }
     )
   }
 
-  const certificado = await buscarCertificadoPorCpf(aluno.cpf)
-  const payload = documentacaoDoAluno(aluno, certificado)
+  const payload = documentacaoDoAluno(resolvido.aluno, resolvido.certificado)
 
   return NextResponse.json({
     success: true,

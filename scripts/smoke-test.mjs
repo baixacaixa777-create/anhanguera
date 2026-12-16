@@ -1,36 +1,26 @@
 const BASE = 'http://localhost:3100'
 
 async function check(path) {
-  const res = await fetch(BASE + path)
+  const res = await fetch(BASE + path, { redirect: 'manual' })
   const text = await res.text()
   console.log(path, '| status', res.status, '| type', res.headers.get('content-type'), '| len', text.length)
-  return text
+  return { res, text }
 }
 
 ;(async () => {
-  const idx = await check('/')
-  console.log('  contem Bem-vindo!:', idx.includes('Bem-vindo!'))
+  const { text: idx } = await check('/')
+  console.log('  Bem-vindo!:', idx.includes('Bem-vindo!'))
   console.log('  restBase /api/:', idx.includes('"restBase":"/api/"'))
-  console.log('  script consulta.js:', idx.includes('consulta.js"'))
 
-  const js = await check('/Portal%20do%20Aluno%20%E2%80%93%20Portal_files/consulta.js')
-  console.log('  js inicio:', JSON.stringify(js.slice(0, 40)))
+  const { text: sel } = await check('/selecao?cpf=36487024830')
+  console.log('  card do aluno:', sel.includes('Dados do Aluno'))
+  console.log('  nome hardcoded:', sel.includes('GUILHERME PAES BADAN'))
 
-  const css = await check('/Portal%20do%20Aluno%20%E2%80%93%20Portal_files/css.css')
-  console.log('  css inicio:', JSON.stringify(css.slice(0, 40)))
+  const { text: dip } = await check('/validar/CERT-2026-000123')
+  console.log('  diploma:', dip.includes('Dados p\u00fablicos do diploma'))
 
-  const res = await check('/resultado?documentacao=36487024830')
-  console.log('  resultado tem topbar:', res.includes('Dados p\u00fablicos do diploma'))
-
-  const val = await check('/validar?cert=CERT-2026-000123')
-  console.log('  validar tem card:', val.includes('Dados do Aluno'))
-  console.log('  validar usa API:', val.includes('/api/validar'))
-
-  const apiVal = await fetch(BASE + '/api/validar?cert=CERT-2026-000123')
-  console.log('api/validar:', apiVal.status, await apiVal.text())
-
-  const apiInvalid = await fetch(BASE + '/api/validar?cert=CERT-INVALIDO-000')
-  console.log('api/validar invalido:', apiInvalid.status, await apiInvalid.text())
+  const { res: redir } = await check('/resultado')
+  console.log('  /resultado ->', redir.status, redir.headers.get('location'))
 
   const apiCpf = await fetch(BASE + '/api/consultar-cpf', {
     method: 'POST',
@@ -39,9 +29,13 @@ async function check(path) {
   })
   console.log('api/consultar-cpf:', apiCpf.status, await apiCpf.text())
 
-  const apiDoc = await fetch(BASE + '/api/documentacao/36487024830')
-  console.log('api/documentacao:', apiDoc.status, (await apiDoc.text()).slice(0, 400))
+  const apiDocs = await fetch(BASE + '/api/documentacoes-por-cpf?cpf=36487024830')
+  console.log('api/documentacoes-por-cpf:', apiDocs.status, (await apiDocs.text()).slice(0, 300))
 
-  const admin = await check('/sistema/v7/admin')
-  console.log('  admin ok:', admin.includes('Sistema Administrativo'))
+  const apiDoc = await fetch(BASE + '/api/documentacao/CERT-2026-000123')
+  const docJson = await apiDoc.text()
+  console.log('api/documentacao por codigo:', apiDoc.status, docJson.slice(0, 250))
+
+  const apiVal = await fetch(BASE + '/api/validar/CERT-2026-000123')
+  console.log('api/validar/CODIGO:', apiVal.status, await apiVal.text())
 })()

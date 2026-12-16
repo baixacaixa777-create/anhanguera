@@ -27,6 +27,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     success: true,
-    redirect_url: `/resultado?documentacao=${digits}`,
+    redirect_url: `/selecao?cpf=${digits}`,
   })
 }

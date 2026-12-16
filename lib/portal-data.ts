@@ -171,6 +171,37 @@ export async function buscarCertificadoPorCpf(cpf: unknown): Promise<Certificado
   return null
 }
 
+export async function resolverDocumentacao(id: string) {
+  const termo = String(id ?? '').trim()
+  if (!termo) return null
+
+  const alunoPorId = await buscarAlunoPorId(termo)
+  if (alunoPorId) {
+    const certificado = await buscarCertificadoPorCpf(alunoPorId.cpf)
+    return { aluno: alunoPorId, certificado }
+  }
+
+  const certificado = await buscarCertificado(termo)
+  if (certificado) {
+    const alunoDoCert = (await buscarAlunoPorCpf(certificado.cpf)) ?? {
+      id: certificado.id,
+      nome: certificado.nome_aluno,
+      cpf: certificado.cpf,
+      curso: certificado.curso,
+      data_nascimento: null,
+      nome_mae: null,
+      matricula: null,
+      data_inicio: null,
+      data_conclusao: null,
+      carga_horaria: null,
+      unidade: null,
+    }
+    return { aluno: alunoDoCert as AlunoRow, certificado }
+  }
+
+  return null
+}
+
 export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRow | null) {
   const conclusao = brDate(aluno.data_conclusao)
   const emissao = certificado?.data_emissao
