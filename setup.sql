@@ -67,7 +67,7 @@ CREATE POLICY "Leitura pública fotos" ON storage.objects
 -- 8. Dados de exemplo - Guilherme Paes Badan
 INSERT INTO certificados (codigo, nome_aluno, cpf, curso, status)
 VALUES (
-    'CERT-2026-000123',
+    'CERT-2026-364870',
     'GUILHERME PAES BADAN',
     '364.870.248-30',
     'ENGENHARIA ELÉTRICA',
@@ -94,5 +94,5 @@ ON CONFLICT (codigo) DO NOTHING;
 --    NEXT_PUBLIC_SUPABASE_URL=https://SEU_PROJETO.supabase.co
 --    NEXT_PUBLIC_SUPABASE_ANON_KEY=SUA_CHAVE_ANON
 --    SUPABASE_SERVICE_ROLE_KEY=SUA_CHAVE_SERVICE_ROLE
--- 4. Teste o validador: /validar?cert=CERT-2026-000123
+-- 4. Teste o validador: /validar?cert=CERT-2026-364870
 -- ============================================================

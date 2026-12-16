@@ -1,7 +1,7 @@
 const BASE = 'http://localhost:3100'
 
 ;(async () => {
-  const html = await (await fetch(BASE + '/validar/CERT-2026-000123')).text()
+  const html = await (await fetch(BASE + '/validar/CERT-2026-364870')).text()
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1])
   for (const src of scripts) {
     const r = await fetch(BASE + encodeURI(src))

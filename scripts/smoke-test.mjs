@@ -16,7 +16,7 @@ async function check(path) {
   console.log('  card do aluno:', sel.includes('Dados do Aluno'))
   console.log('  nome hardcoded:', sel.includes('GUILHERME PAES BADAN'))
 
-  const { text: dip } = await check('/validar/CERT-2026-000123')
+  const { text: dip } = await check('/validar/CERT-2026-364870')
   console.log('  diploma:', dip.includes('Dados p\u00fablicos do diploma'))
 
   const { res: redir } = await check('/resultado')
@@ -32,10 +32,10 @@ async function check(path) {
   const apiDocs = await fetch(BASE + '/api/documentacoes-por-cpf?cpf=36487024830')
   console.log('api/documentacoes-por-cpf:', apiDocs.status, (await apiDocs.text()).slice(0, 300))
 
-  const apiDoc = await fetch(BASE + '/api/documentacao/CERT-2026-000123')
+  const apiDoc = await fetch(BASE + '/api/documentacao/CERT-2026-364870')
   const docJson = await apiDoc.text()
   console.log('api/documentacao por codigo:', apiDoc.status, docJson.slice(0, 250))
 
-  const apiVal = await fetch(BASE + '/api/validar/CERT-2026-000123')
+  const apiVal = await fetch(BASE + '/api/validar/CERT-2026-364870')
   console.log('api/validar/CODIGO:', apiVal.status, await apiVal.text())
 })()

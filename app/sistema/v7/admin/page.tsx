@@ -159,7 +159,7 @@ export default function AdminPage() {
                 <input type="text" required
                   value={form.matricula}
                   onChange={(e) => setForm({...form, matricula: e.target.value})}
-                  className="admin-input" placeholder="2024001234"/>
+                  className="admin-input" placeholder="2022763927"/>
               </div>
               <div>
                 <label className="admin-label">Data de nascimento</label>

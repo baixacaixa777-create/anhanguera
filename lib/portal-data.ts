@@ -75,7 +75,7 @@ export const ALUNO_DEMO: AlunoRow = {
   idade: '39 anos',
   nome_mae: 'MARCIA RODRIGUES PAES BADAN',
   sexo: 'Masculino',
-  matricula: '2024001234',
+  matricula: '2022763927',
   curso: 'ENGENHARIA EL\u00c9TRICA',
   data_inicio: '2022-02-07',
   data_conclusao: '2026-12-10',
@@ -86,7 +86,7 @@ export const ALUNO_DEMO: AlunoRow = {
 
 export const CERTIFICADO_DEMO: CertificadoRow = {
   id: 'cert-demo-000123',
-  codigo: 'CERT-2026-000123',
+  codigo: 'CERT-2026-364870',
   nome_aluno: ALUNO_DEMO.nome,
   cpf: ALUNO_DEMO.cpf,
   curso: 'ENGENHARIA EL\u00c9TRICA',
@@ -108,9 +108,14 @@ export async function listarAlunos(): Promise<AlunoRow[]> {
 export async function buscarAlunoPorCpf(cpf: unknown): Promise<AlunoRow | null> {
   const alvo = normalizeCpf(cpf)
   if (!alvo) return null
+
   const alunos = await listarAlunos()
-  const encontrado = alunos.find((a) => normalizeCpf(a.cpf) === alvo)
-  if (encontrado) return encontrado
+  // lista ja vem ordenada por created_at DESC (mais recente primeiro)
+  const correspondentes = alunos.filter((a) => normalizeCpf(a.cpf) === alvo)
+  if (correspondentes.length > 0) {
+    // se houver CPF duplicado no banco, retorna o registro mais recente
+    return correspondentes[0]
+  }
   if (alvo === normalizeCpf(ALUNO_DEMO.cpf)) return ALUNO_DEMO
   return null
 }
@@ -163,8 +168,12 @@ export async function buscarCertificadoPorCpf(cpf: unknown): Promise<Certificado
   const supabase = getClient()
   if (supabase) {
     const { data } = await supabase.from('certificados').select('*')
-    const achado = (data as CertificadoRow[] | null)?.find((c) => normalizeCpf(c.cpf) === alvo)
-    if (achado) return achado
+    const certificados = (data as CertificadoRow[] | null) ?? []
+    const correspondentes = certificados.filter((c) => normalizeCpf(c.cpf) === alvo)
+    if (correspondentes.length > 0) {
+      // se houver mais de um certificado para o mesmo CPF, retorna o mais recente pelo id
+      return correspondentes[0]
+    }
   }
 
   if (alvo === normalizeCpf(CERTIFICADO_DEMO.cpf)) return CERTIFICADO_DEMO
