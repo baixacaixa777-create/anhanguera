@@ -59,17 +59,34 @@ const resultadoJs = path.join(
 )
 if (fs.existsSync(resultadoJs)) {
   const src = fs.readFileSync(resultadoJs, 'utf8')
+
+  // `/validar/CODIGO`: o codigo esta no path, nao na query string
+  let patched = src.replace(
+    /const id = qs\('documentacao'\);/,
+    `let id = qs('documentacao');
+    if(!id){
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if(parts.length >= 2 && parts[0] === 'validar'){
+        id = decodeURIComponent(parts[1]);
+      }
+    }`
+  )
+
   // sem codigo na URL nao dispara alerta: apenas mostra a pagina com a busca
-  const patched = src.replace(
+  patched = patched.replace(
     /if\s*\(!id\)\s*\{\s*alert\(PA_PORTAL\.errorMessage\);\s*return;\s*\}/,
     'if(!id){\n      return;\n    }'
   )
+
   fs.writeFileSync(resultadoJs, patched, 'utf8')
 }
 
 // ---------- 2. Gera os HTML ----------
 function toStatic(html) {
   let out = html
+
+  // caminhos absolutos: funciona em qualquer profundidade (/validar/CODIGO)
+  out = out.replace(/(src|href)="\.\//g, '$1="/')
 
   // scripts salvos com extensao .download -> .js (MIME correto)
   out = out.replace(/\.js\.download"/g, '.js"')

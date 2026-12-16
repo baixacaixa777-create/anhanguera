@@ -55,7 +55,13 @@
   }
 
   async function load(){
-    const id = qs('documentacao');
+    let id = qs('documentacao');
+    if(!id){
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if(parts.length >= 2 && parts[0] === 'validar'){
+        id = decodeURIComponent(parts[1]);
+      }
+    }
     if(!id){
       return;
     }

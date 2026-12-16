@@ -7,11 +7,12 @@ const missing = []
 
 for (const page of pages) {
   const html = fs.readFileSync(path.join(pub, page), 'utf8')
-  const refs = [...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map((m) => m[1])
+  const refs = [...html.matchAll(/(?:src|href)="(\/[^"\/][^"]*)"/g)].map((m) => m[1])
   for (const ref of refs) {
-    const rel = decodeURIComponent(ref.replace(/^\.\//, ''))
+    const rel = decodeURIComponent(ref.replace(/^\//, '').split('?')[0])
+    if (!rel) continue
     if (!fs.existsSync(path.join(pub, rel))) {
-      missing.push(page + ' -> ' + rel)
+      missing.push(page + ' -> ' + ref)
     }
   }
 }
