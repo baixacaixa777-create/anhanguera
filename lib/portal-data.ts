@@ -77,7 +77,7 @@ export const ALUNO_DEMO: AlunoRow = {
   sexo: 'Masculino',
   matricula: '2024001234',
   curso: 'ENGENHARIA EL\u00c9TRICA',
-  data_inicio: '2021-02-07',
+  data_inicio: '2022-02-07',
   data_conclusao: '2026-12-10',
   carga_horaria: '3.600 horas',
   unidade: 'Anhanguera \u2013 Taquaral / Campinas \u2013 SP',
@@ -241,16 +241,32 @@ export function historicoDoDiploma(
   if (!base) return []
 
   const hoje = hojeSaoPaulo()
+  const eventos: EventoHistorico[] = []
 
-  return EVENTOS_DIPLOMA.map((evento) => {
+  // Data de conclusao informada no certificado
+  const conclusao = isoDate(aluno.data_conclusao)
+  if (conclusao) {
+    eventos.push({
+      iso: conclusao,
+      data: brDate(conclusao),
+      status: 'Conclu\u00eddo',
+      descricao: 'Conclus\u00e3o do curso',
+    })
+  }
+
+  for (const evento of EVENTOS_DIPLOMA) {
     const iso = addDaysIso(base, evento.offset)
-    return {
+    eventos.push({
       iso,
       data: brDate(iso),
       status: evento.status,
       descricao: evento.descricao,
-    }
-  }).filter((evento) => evento.iso <= hoje)
+    })
+  }
+
+  return eventos
+    .filter((evento) => evento.iso <= hoje)
+    .sort((a, b) => a.iso.localeCompare(b.iso))
 }
 
 export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRow | null) {

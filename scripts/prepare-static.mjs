@@ -162,6 +162,9 @@ function patchSelecao(html) {
   out = out.replace('style="width: 75%;"', 'style="width: 95%;"')
   out = out.replace('75% conclu\u00eddo', '95% conclu\u00eddo')
 
+  // grade: Engenharia Eletrica = 10 semestres (2022.1 -> 2026.2)
+  out = out.replace(/07\/02\/2021/g, '07\/02\/2022')
+
   return out
 }
 
