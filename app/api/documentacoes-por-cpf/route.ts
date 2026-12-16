@@ -32,27 +32,7 @@ export async function GET(request: Request) {
   const certificado = await buscarCertificadoPorCpf(aluno.cpf)
   const cpfMascarado = `***.${digits.slice(3, 6)}.${digits.slice(6, 9)}-**`
 
-  // Diagnostico temporario: mostra o ambiente e o que a consulta retornou.
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
-  let host = ''
-  try {
-    host = supabaseUrl ? new URL(supabaseUrl).host : ''
-  } catch {
-    host = supabaseUrl
-  }
-
   return NextResponse.json({
-    _debug: {
-      probe: 'probe-de2edc3',
-      supabaseHost: host,
-      certificadoEncontrado: certificado,
-      alunoEncontrado: {
-        id: aluno.id,
-        nome: aluno.nome,
-        matricula: aluno.matricula,
-        curso: aluno.curso,
-      },
-    },
     success: true,
     aluno: {
       nome: aluno.nome,
