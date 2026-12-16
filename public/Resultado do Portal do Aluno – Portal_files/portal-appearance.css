@@ -1,0 +1,91 @@
+/* Public palettes only; original templates and geometry are unchanged. */
+:is(.pa-portal-consulta,.pa-portal-selecao,.pa-portal-resultado)[data-sedtec-theme] {
+  color-scheme: light;
+  --sp-page:#f3f3f3; --sp-panel:#fff; --sp-side:#f7f7f7; --sp-heading:#fafafa;
+  --sp-text:#333; --sp-muted:#666; --sp-border:#ddd; --sp-line:#eee;
+  --sp-control:#fff; --sp-button:#eee; --sp-input-border:#767676;
+  --sp-error-bg:#fde8e8; --sp-error-text:#a94442; --sp-error-border:#f5b5b5;
+  --sp-icon-filter:brightness(0); --sp-focus:rgba(31,111,229,.20);
+}
+:is(.pa-portal-consulta,.pa-portal-selecao,.pa-portal-resultado)[data-sedtec-theme="dark"] {
+  color-scheme: dark;
+  --sp-page:#181b20; --sp-panel:#232830; --sp-side:#20252c; --sp-heading:#292f37;
+  --sp-text:#f5f7fa; --sp-muted:#bbc4d1; --sp-border:#424a55; --sp-line:#39414b;
+  --sp-control:#191f27; --sp-button:#343c47; --sp-input-border:#8490a1;
+  --sp-error-bg:#402028; --sp-error-text:#ffd3da; --sp-error-border:#8e3b4b;
+  --sp-icon-filter:brightness(0) invert(1); --sp-focus:rgba(255,255,255,.14);
+}
+@media (prefers-color-scheme: dark) {
+:is(.pa-portal-consulta,.pa-portal-selecao,.pa-portal-resultado)[data-sedtec-theme="auto"] {
+  color-scheme: dark;
+  --sp-page:#181b20; --sp-panel:#232830; --sp-side:#20252c; --sp-heading:#292f37;
+  --sp-text:#f5f7fa; --sp-muted:#bbc4d1; --sp-border:#424a55; --sp-line:#39414b;
+  --sp-control:#191f27; --sp-button:#343c47; --sp-input-border:#8490a1;
+  --sp-error-bg:#402028; --sp-error-text:#ffd3da; --sp-error-border:#8e3b4b;
+  --sp-icon-filter:brightness(0) invert(1); --sp-focus:rgba(255,255,255,.14);
+}
+}
+
+/* Only color-related properties; existing markup, layout and controls are unchanged. */
+.pa-portal-consulta[data-sedtec-theme],
+.pa-portal-consulta[data-sedtec-theme] :is(.container,.left) {
+  background-color:var(--sp-page); color:var(--sp-text);
+}
+.pa-portal-consulta[data-sedtec-theme] :is(h1,label,.follow) {color:var(--sp-text);}
+.pa-portal-consulta[data-sedtec-theme] :is(.subtitle,.version) {color:var(--sp-muted);}
+.pa-portal-consulta[data-sedtec-theme] input {
+  background-color:var(--sp-control);color:var(--sp-text);border-color:var(--sp-input-border);
+}
+.pa-portal-consulta[data-sedtec-theme] input::placeholder {color:var(--sp-muted);}
+.pa-portal-consulta[data-sedtec-theme] input:focus {box-shadow:0 0 0 3px var(--sp-focus);}
+.pa-portal-consulta[data-sedtec-theme] .icon {filter:var(--sp-icon-filter);}
+.pa-portal-consulta[data-sedtec-theme] .globe-icon {stroke:var(--sp-text);}
+.pa-portal-consulta[data-sedtec-theme] .erro-box,
+.pa-portal-selecao[data-sedtec-theme] .erro {
+  background-color:var(--sp-error-bg);border-color:var(--sp-error-border);color:var(--sp-error-text);
+}
+.pa-portal-selecao[data-sedtec-theme],
+.pa-portal-resultado[data-sedtec-theme] {background-color:var(--sp-page);color:var(--sp-text);}
+.pa-portal-selecao[data-sedtec-theme] :is(.topbar,.aluno,.card),
+.pa-portal-resultado[data-sedtec-theme] :is(.topbar,.section) {
+  background-color:var(--sp-panel);color:var(--sp-text);border-color:var(--sp-border);
+}
+.pa-portal-selecao[data-sedtec-theme] :is(h1,h3,p),
+.pa-portal-resultado[data-sedtec-theme] :is(h2,.field span,.table th,.table td) {color:var(--sp-text);}
+.pa-portal-selecao[data-sedtec-theme] .meta,
+.pa-portal-resultado[data-sedtec-theme] :is(.field label,.data-consulta) {color:var(--sp-muted);}
+.pa-portal-resultado[data-sedtec-theme] .sidebar {
+  background-color:var(--sp-side);border-color:var(--sp-border);color:var(--sp-text);
+}
+.pa-portal-resultado[data-sedtec-theme] .section-title {
+  background-color:var(--sp-heading);color:var(--sp-text);border-color:var(--sp-line);
+}
+.pa-portal-resultado[data-sedtec-theme] .search input {
+  background-color:var(--sp-control);color:var(--sp-text);border-color:var(--sp-input-border);
+}
+.pa-portal-resultado[data-sedtec-theme] .search input::placeholder {color:var(--sp-muted);}
+.pa-portal-resultado[data-sedtec-theme] :is(.btn,.search button) {
+  background-color:var(--sp-button);color:var(--sp-text);border-color:var(--sp-border);
+}
+.pa-portal-resultado[data-sedtec-theme] .table :is(th,td) {border-color:var(--sp-line);}
+
+.pa-portal-consulta[data-sedtec-theme] input:focus,
+.pa-portal-resultado[data-sedtec-theme] .search input:focus {
+  border-color:#3479d6;
+}
+.pa-portal-consulta[data-sedtec-theme] button,
+.pa-portal-selecao[data-sedtec-theme] .btn {background-color:#1d61c4;color:#fff;}
+
+/* Match the surrounding WordPress canvas only on public portal pages.
+   Ancestors do not inherit custom properties from their descendants. */
+:where(html,body,body *):has(:is(.pa-portal-consulta,.pa-portal-selecao,.pa-portal-resultado)[data-sedtec-theme]) {
+  background-color: #f3f3f3 !important;
+}
+:where(html,body,body *):has(:is(.pa-portal-consulta,.pa-portal-selecao,.pa-portal-resultado)[data-sedtec-theme="dark"]) {
+  background-color: #181b20 !important;
+}
+@media (prefers-color-scheme: dark) {
+  :where(html,body,body *):has(:is(.pa-portal-consulta,.pa-portal-selecao,.pa-portal-resultado)[data-sedtec-theme="auto"]) {
+    background-color: #181b20 !important;
+  }
+}

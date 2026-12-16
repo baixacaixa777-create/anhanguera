@@ -1,0 +1,154 @@
+/* Cole aqui o CSS dark oficial para sobrescrever a base */
+
+
+/* SEDTEC v9.6.5 — identidade laranja do portal público */
+:root {
+  --sedtec-p-blue: #d96508;
+  --sedtec-p-blue-deep: #6f2700;
+}
+
+.sedtec-portal,
+.sedtec-portal-shell {
+  --sedtec-p-blue: #d96508;
+  --sedtec-p-blue-deep: #6f2700;
+}
+
+.sedtec-portal .button,
+.sedtec-portal button,
+.sedtec-portal input[type="submit"],
+.sedtec-portal-shell .button,
+.sedtec-portal-shell button,
+.sedtec-portal-shell input[type="submit"] {
+  color: #fff;
+  background: linear-gradient(135deg, #d96508, #a84000);
+  border-color: #843000;
+}
+
+.sedtec-portal .button:hover,
+.sedtec-portal button:hover,
+.sedtec-portal input[type="submit"]:hover,
+.sedtec-portal-shell .button:hover,
+.sedtec-portal-shell button:hover,
+.sedtec-portal-shell input[type="submit"]:hover {
+  background: linear-gradient(135deg, #ec791a, #b94700);
+}
+
+.sedtec-portal input:focus,
+.sedtec-portal select:focus,
+.sedtec-portal textarea:focus,
+.sedtec-portal-shell input:focus,
+.sedtec-portal-shell select:focus,
+.sedtec-portal-shell textarea:focus {
+  border-color: #d96508;
+  box-shadow: 0 0 0 4px rgba(217,101,8,.16);
+}
+
+
+
+/* SEDTEC v9.6.6 — paleta pública alinhada à nova arte */
+:root {
+  --sedtec-p-blue: #ea580c;
+  --sedtec-p-blue-deep: #0f172a;
+}
+
+.sedtec-portal,
+.sedtec-portal-shell {
+  --sedtec-p-blue: #ea580c;
+  --sedtec-p-blue-deep: #0f172a;
+}
+
+.sedtec-portal .button,
+.sedtec-portal button,
+.sedtec-portal input[type="submit"],
+.sedtec-portal-shell .button,
+.sedtec-portal-shell button,
+.sedtec-portal-shell input[type="submit"] {
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #c2410c);
+  border-color: #9a3412;
+}
+
+.sedtec-portal .button:hover,
+.sedtec-portal button:hover,
+.sedtec-portal input[type="submit"]:hover,
+.sedtec-portal-shell .button:hover,
+.sedtec-portal-shell button:hover,
+.sedtec-portal-shell input[type="submit"]:hover {
+  background: linear-gradient(135deg, #fb923c, #d9480f);
+}
+
+.sedtec-portal input:focus,
+.sedtec-portal select:focus,
+.sedtec-portal textarea:focus,
+.sedtec-portal-shell input:focus,
+.sedtec-portal-shell select:focus,
+.sedtec-portal-shell textarea:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249,115,22,.16);
+}
+
+
+/* 14.0.8 — acabamento público, limitado ao portal */
+.sedtec-portal,.sedtec-portal-shell {--sedtec-p-blue:#f97316;--sedtec-p-blue-deep:#9a3412;}
+.sedtec-portal {background:radial-gradient(ellipse at 12% 0%,#f9731629,transparent 45%),linear-gradient(145deg,#18181b,#101012);--sedtec-p-line:#ffffff24;--sedtec-p-muted:#d4d4d8;}
+.sedtec-portal .sedtec-panel,.sedtec-portal .sedtec-card,.sedtec-portal .sedtec-sidebar {background:linear-gradient(145deg,#27272a,#18181b);border-color:#ffffff24;box-shadow:0 16px 45px #0004;border-radius:18px;}
+.sedtec-portal .sedtec-brand::before {box-shadow:0 0 14px #f9731680;}
+.sedtec-portal .sedtec-btn:not(.sedtec-btn-secondary):not(.is-disabled) {background:linear-gradient(135deg,#c2410c,#9a3412);box-shadow:0 6px 20px #c2410c33;}
+.sedtec-portal .sedtec-btn-secondary {background:#3f3f46;}
+
+
+/* 14.2.0 - acabamento institucional */
+
+.sedtec-portal {background:radial-gradient(ellipse at 12% 0%,#f9731629,transparent 46%),linear-gradient(145deg,#18181b,#101012)}
+.sedtec-portal .sedtec-panel,.sedtec-portal .sedtec-card,.sedtec-portal .sedtec-sidebar {background:linear-gradient(145deg,#27272a,#18181b);border-color:#ffffff30;box-shadow:0 16px 40px #0003}
+.sedtec-portal .sedtec-brand {color:#f4f4f5}
+.sedtec-portal :is(button,a,input,select,textarea):focus-visible {outline:2px solid #fb923c;outline-offset:3px}
+.sedtec-portal .sedtec-btn:not(.sedtec-btn-secondary):not(.is-disabled) {background:linear-gradient(125deg,#c2410c,#9a3412)}
+
+
+/* Ajuste exclusivo da imagem lateral da tela de consulta.
+   Preserva formulário, rodapé, imagens e comportamento móvel existentes. */
+.pa-portal-consulta.pa-portal-consulta > .container > .right {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-origin: border-box !important;
+  background-clip: border-box !important;
+}
+@media (min-width: 901px) {
+  body:not(.wp-admin) :is(#page,#content,#primary,#main,.site,.site-content,.content-area,.site-main,.entry-content,.wp-site-blocks,.wp-block-post-content,.wp-block-group,.is-layout-constrained,.elementor,.elementor-section,.elementor-container,.elementor-column,.elementor-column-wrap,.elementor-widget-wrap,.elementor-widget,.elementor-widget-container,.elementor-section-wrap,.e-con,.e-con-inner,.ast-container,.container,.content-container,.page-content,main,article):has(.pa-portal-consulta) {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+  body:not(.wp-admin) :is(.entry-content,.elementor-widget-container,.e-con,.e-con-inner,.elementor-container,.site-main,.content-area):has(.pa-portal-consulta),
+  .pa-portal-consulta.pa-portal-consulta,
+  .pa-portal-consulta.pa-portal-consulta > .container {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .pa-portal-consulta.pa-portal-consulta,
+  .pa-portal-consulta.pa-portal-consulta > .container {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  .pa-portal-consulta.pa-portal-consulta > .container {
+    align-items: stretch;
+  }
+  .pa-portal-consulta.pa-portal-consulta > .container > .right {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-self: stretch;
+  }
+}

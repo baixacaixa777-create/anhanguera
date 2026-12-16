@@ -1,0 +1,69 @@
+/* SEDTEC 15.0.4.7 — result page geometry only. */
+.pa-portal-resultado.pa-portal-resultado {
+  box-sizing: border-box; width: 100%; max-width: none; min-width: 0;
+}
+.pa-portal-resultado.pa-portal-resultado * { box-sizing: border-box; }
+.pa-portal-resultado.pa-portal-resultado :is(.topbar,.layout,.content,.section,.grid,.field,.sidebar,.search,.search-row,.table-wrapper) {
+  min-width: 0; max-width: 100%;
+}
+.pa-portal-resultado.pa-portal-resultado .layout {
+  display: grid; grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+  width: 100%; align-items: stretch;
+}
+.pa-portal-resultado.pa-portal-resultado .sidebar {
+  width: 100%; padding: 24px 20px 28px; display: flex; flex-direction: column;
+}
+.pa-portal-resultado.pa-portal-resultado .sidebar :is(.valid,.code) {
+  position: static; margin: 0; display: flex; flex-direction: column; gap: 8px;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.pa-portal-resultado.pa-portal-resultado .sidebar .code { margin-top: 24px; }
+.pa-portal-resultado.pa-portal-resultado .sidebar :is(.valid,.code) > br { display: none; }
+.pa-portal-resultado.pa-portal-resultado .sidebar :is(.valid strong,.valid span,.code strong,#codigoDiploma) {
+  position: static; margin: 0; min-width: 0; overflow-wrap: anywhere;
+}
+/* Override the existing inline margin on the status value only. */
+.pa-portal-resultado.pa-portal-resultado .sidebar .valid span { margin-top: 0 !important; }
+.pa-portal-resultado.pa-portal-resultado .sidebar .btn {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  width: 100%; min-height: 48px; padding: 12px 10px; margin: 0;
+  white-space: normal; overflow-wrap: anywhere; flex-shrink: 0;
+}
+.pa-portal-resultado.pa-portal-resultado .sidebar #linkPDF { margin-top: 28px; }
+.pa-portal-resultado.pa-portal-resultado .sidebar #linkXML { margin-top: 16px; }
+.pa-portal-resultado.pa-portal-resultado .content { padding: 20px; width: 100%; }
+.pa-portal-resultado.pa-portal-resultado :is(h2,.section-title) { text-align: left; overflow-wrap: anywhere; }
+.pa-portal-resultado.pa-portal-resultado .content h2 { margin: 0 0 20px; text-align: center; }
+.pa-portal-resultado.pa-portal-resultado .grid {
+  grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; padding: 15px;
+}
+.pa-portal-resultado.pa-portal-resultado .field {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; overflow-wrap: anywhere;
+}
+.pa-portal-resultado.pa-portal-resultado .field :is(label,span) { margin: 0; min-width: 0; }
+.pa-portal-resultado.pa-portal-resultado .search { max-width: 350px; }
+.pa-portal-resultado.pa-portal-resultado .search input { min-width: 0; width: 0; }
+.pa-portal-resultado.pa-portal-resultado .logo { min-width: 0; max-width: 100%; }
+.pa-portal-resultado.pa-portal-resultado .logo img { max-width: 100%; object-fit: contain; }
+.pa-portal-resultado.pa-portal-resultado .table-wrapper { width: 100%; overflow-x: auto; }
+.pa-portal-resultado.pa-portal-resultado .table { width: 100%; margin: 0; }
+.pa-portal-resultado.pa-portal-resultado .table :is(th,td) {
+  text-align: left; vertical-align: top; padding: 10px; white-space: normal; overflow-wrap: anywhere;
+}
+.pa-portal-resultado.pa-portal-resultado .data-consulta { text-align: center; overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .pa-portal-resultado.pa-portal-resultado .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .pa-portal-resultado.pa-portal-resultado .layout { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 600px) {
+  .pa-portal-resultado.pa-portal-resultado :is(.content,.topbar) { padding: 16px; }
+  .pa-portal-resultado.pa-portal-resultado .sidebar { padding: 20px 16px 28px; }
+  .pa-portal-resultado.pa-portal-resultado .grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+}
+
+/* Align the lower edges of the sidebar and the final content section. */
+@media (min-width: 901px) {
+  .pa-portal-resultado.pa-portal-resultado .sidebar { margin-bottom: 40px; }
+}
