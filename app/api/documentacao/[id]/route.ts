@@ -7,6 +7,7 @@ import {
 } from '@/lib/portal-data'
 
 export const dynamic = 'force-dynamic'
+export const fetchCache = 'force-no-store'
 
 export async function GET(
   _request: Request,

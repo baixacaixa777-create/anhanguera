@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 export const dynamic = 'force-dynamic'
+export const fetchCache = 'force-no-store'
 
 // Diagnostico temporario: mostra APENAS o host do Supabase em uso e o que
 // existe nas tabelas. Nunca expoe chaves.

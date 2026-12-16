@@ -6,6 +6,7 @@ import {
 } from '@/lib/portal-data'
 
 export const dynamic = 'force-dynamic'
+export const fetchCache = 'force-no-store'
 
 // Historico programado: retorna apenas os eventos cuja data ja chegou.
 export async function GET(

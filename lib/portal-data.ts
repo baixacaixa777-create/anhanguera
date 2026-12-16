@@ -28,12 +28,22 @@ export function isoDate(value?: string | null): string {
   return raw
 }
 
+// O Next.js guarda em cache todo `fetch` GET feito em Server Components e Route
+// Handlers. As consultas ao Supabase sao GET, entao sem isto o Next pode servir
+// dados antigos (cache do Data Cache, persistido entre deploys na Vercel).
+// Aqui forçamos `cache: 'no-store'` em todas as chamadas do client.
+const semCache: typeof fetch = (input, init) =>
+  fetch(input, { ...(init as RequestInit), cache: 'no-store' })
+
 function getClient(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !key) return null
   try {
-    return createClient(url, key, { auth: { persistSession: false } })
+    return createClient(url, key, {
+      auth: { persistSession: false },
+      global: { fetch: semCache },
+    })
   } catch {
     return null
   }

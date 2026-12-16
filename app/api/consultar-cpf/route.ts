@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { buscarAlunoPorCpf, normalizeCpf } from '@/lib/portal-data'
 
 export const dynamic = 'force-dynamic'
+export const fetchCache = 'force-no-store'
 
 export async function POST(request: Request) {
   let cpf = ''
