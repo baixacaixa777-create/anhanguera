@@ -18,7 +18,7 @@
 
 @layer components {
   .aluno-card {
-    @apply bg-white border border-gray-300 rounded-12 p-6 mt-6 flex flex-wrap gap-6 items-start;
+    @apply bg-white border border-gray-300 rounded-xl p-6 mt-6 flex flex-wrap gap-6 items-start;
   }
 
   .foto-3x4 img {
@@ -54,7 +54,7 @@
   }
 
   .validador-card {
-    @apply bg-white border border-gray-300 rounded-12 p-6 mt-6 shadow-sm;
+    @apply bg-white border border-gray-300 rounded-xl p-6 mt-6 shadow-sm;
   }
 
   .valido {
