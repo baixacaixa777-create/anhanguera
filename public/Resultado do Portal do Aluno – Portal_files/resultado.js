@@ -105,6 +105,7 @@
 
       const pub = data.documentacao.publicacao;
       setText('dataCriado', pub || '');
+      setText('dataEmitido', addDaysFromBrDate(pub, 1));
       setText('dataAtivo', addDaysFromBrDate(pub, 3));
       setText('dataPublicado', addDaysFromBrDate(pub, 5));
       setText('dataConsulta', new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR'));

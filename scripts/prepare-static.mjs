@@ -78,6 +78,12 @@ if (fs.existsSync(resultadoJs)) {
     'if(!id){\n      return;\n    }'
   )
 
+  // historico: data de emissao do diploma
+  patched = patched.replace(
+    "setText('dataCriado', pub || '');",
+    "setText('dataCriado', pub || '');\n      setText('dataEmitido', addDaysFromBrDate(pub, 1));"
+  )
+
   fs.writeFileSync(resultadoJs, patched, 'utf8')
 }
 
@@ -107,6 +113,36 @@ function toStatic(html) {
   out = out.replace(/"resultPage":"[^"]*"/g, '"resultPage":"/validar"')
 
   return out
+}
+
+function patchSelecao(html) {
+  let out = html
+
+  // TCC: Aprovado -> Concluido
+  out = out.replace(
+    '<span class="status-badge aprovado">Aprovado</span>',
+    '<span class="status-badge aprovado">Conclu\u00eddo</span>'
+  )
+
+  // Emissao do diploma: Pendente -> Concluido
+  out = out.replace(
+    '<span class="status-badge pendente">Pendente</span>\n        <span class="status-texto">Emiss\u00e3o do diploma</span>',
+    '<span class="status-badge aprovado">Conclu\u00eddo</span>\n        <span class="status-texto">Emiss\u00e3o do diploma</span>'
+  )
+
+  // andamento 75% -> 95%
+  out = out.replace('style="width: 75%;"', 'style="width: 95%;"')
+  out = out.replace('75% conclu\u00eddo', '95% conclu\u00eddo')
+
+  return out
+}
+
+function patchDiploma(html) {
+  return html.replace(
+    '<tr><td id="dataCriado"></td><td>Criado</td><td>Registro inicial do diploma</td></tr>',
+    '<tr><td id="dataCriado"></td><td>Criado</td><td>Registro inicial do diploma</td></tr>\n' +
+      '<tr><td id="dataEmitido"></td><td>Emitido</td><td>Diploma emitido pela institui\u00e7\u00e3o de ensino</td></tr>'
+  )
 }
 
 const SUPABASE_BLOCK_START = '<!-- Supabase Client (via CDN) -->'
@@ -164,6 +200,10 @@ for (const page of PAGES) {
   html = toStatic(html)
   if (page.out === 'selecao.html') {
     html = replaceSupabase(html)
+    html = patchSelecao(html)
+  }
+  if (page.out === 'diploma.html') {
+    html = patchDiploma(html)
   }
   fs.writeFileSync(path.join(pub, page.out), html, 'utf8')
   console.log('gerado public/' + page.out, '(' + html.length + ' bytes)')
