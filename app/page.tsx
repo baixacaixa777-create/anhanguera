@@ -1,15 +1,11 @@
-import fs from 'fs'
-import path from 'path'
+import PORTAL_HTML from '@/app/portal-html';
 
 export const dynamic = 'force-dynamic'
 
 export default function IndexPage() {
-  const htmlPath = path.join(process.cwd(), 'public', 'Portal do Aluno - Portal.html')
-  const html = fs.readFileSync(htmlPath, 'utf-8')
-
   return (
     <html
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: PORTAL_HTML }}
       lang="pt-BR"
     />
   )
