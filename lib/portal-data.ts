@@ -202,6 +202,57 @@ export async function resolverDocumentacao(id: string) {
   return null
 }
 
+export function hojeSaoPaulo(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
+export interface EventoHistorico {
+  data: string
+  status: string
+  descricao: string
+  iso: string
+}
+
+const EVENTOS_DIPLOMA = [
+  { offset: -1, status: 'Criado', descricao: 'Registro inicial do diploma' },
+  { offset: 0, status: 'Emitido', descricao: 'Diploma emitido pela institui\u00e7\u00e3o de ensino' },
+  { offset: 3, status: 'Ativo', descricao: 'Diploma validado e ativo' },
+  { offset: 5, status: 'Publicado', descricao: 'Publica\u00e7\u00e3o processada em DOU' },
+]
+
+function addDaysIso(iso: string, days: number): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  const dt = new Date(Date.UTC(y, m - 1, d))
+  dt.setUTCDate(dt.getUTCDate() + days)
+  return dt.toISOString().slice(0, 10)
+}
+
+// Historico programado do diploma: cada evento so aparece a partir da sua data.
+export function historicoDoDiploma(
+  aluno: AlunoRow,
+  certificado?: CertificadoRow | null
+): EventoHistorico[] {
+  const base = isoDate(certificado?.data_emissao) || isoDate(aluno.data_conclusao)
+  if (!base) return []
+
+  const hoje = hojeSaoPaulo()
+
+  return EVENTOS_DIPLOMA.map((evento) => {
+    const iso = addDaysIso(base, evento.offset)
+    return {
+      iso,
+      data: brDate(iso),
+      status: evento.status,
+      descricao: evento.descricao,
+    }
+  }).filter((evento) => evento.iso <= hoje)
+}
+
 export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRow | null) {
   const conclusao = brDate(aluno.data_conclusao)
   const emissao = certificado?.data_emissao
@@ -218,12 +269,12 @@ export function documentacaoDoAluno(aluno: AlunoRow, certificado?: CertificadoRo
       mae: aluno.nome_mae ?? '',
       pai: 'N\u00e3o informado',
       naturalidade: 'Campinas - SP',
-      instituicao: 'Faculdade Anhanguera de S\u00e3o Paulo',
+      instituicao: 'Faculdade Anhanguera de Campinas \u2013 Unidade III (Taquaral)',
     },
     documentacao: {
       curso_portal: aluno.curso ?? '',
       curso_documento: aluno.curso ?? '',
-      instituicao: 'Faculdade Anhanguera de S\u00e3o Paulo',
+      instituicao: 'Faculdade Anhanguera de Campinas \u2013 Unidade III (Taquaral)',
       tipo_formacao: 'Superior',
       tipo_documento: 'Diploma',
       matricula: aluno.matricula ?? '',

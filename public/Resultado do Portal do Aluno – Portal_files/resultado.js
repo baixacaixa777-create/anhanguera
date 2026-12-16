@@ -54,6 +54,23 @@
     el.setAttribute('data-download-url', url);
   }
 
+  function escapeHistorico(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m];
+    });
+  }
+
+  function renderHistorico(historico){
+    if(!Array.isArray(historico) || !historico.length) return;
+    const tbody = document.querySelector('.pa-portal-resultado .table tbody');
+    if(!tbody) return;
+    const head = tbody.querySelector('tr');
+    const headHtml = head ? head.outerHTML : '<tr><th>Data</th><th>Status</th><th>Descrição</th></tr>';
+    tbody.innerHTML = headHtml + historico.map(function(h){
+      return '<tr><td>' + escapeHistorico(h.data) + '</td><td>' + escapeHistorico(h.status) + '</td><td>' + escapeHistorico(h.descricao) + '</td></tr>';
+    }).join('');
+  }
+
   async function load(){
     let id = qs('documentacao');
     if(!id){
@@ -104,11 +121,12 @@
       attachDownloadHandler('linkXML', data.documentacao.xml, !!data.documentacao.bloquear_xml);
 
       const pub = data.documentacao.publicacao;
-      setText('dataCriado', pub || '');
-      setText('dataEmitido', addDaysFromBrDate(pub, 1));
+      setText('dataCriado', addDaysFromBrDate(pub, -1));
+      setText('dataEmitido', pub || '');
       setText('dataAtivo', addDaysFromBrDate(pub, 3));
       setText('dataPublicado', addDaysFromBrDate(pub, 5));
       setText('dataConsulta', new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR'));
+      renderHistorico(data.historico);
     } catch(e){
       alert(PA_PORTAL.errorMessage);
     }

@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server'
-import { documentacaoDoAluno, resolverDocumentacao } from '@/lib/portal-data'
+import {
+  documentacaoDoAluno,
+  historicoDoDiploma,
+  hojeSaoPaulo,
+  resolverDocumentacao,
+} from '@/lib/portal-data'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,7 +24,9 @@ export async function GET(
 
   return NextResponse.json({
     success: true,
+    hoje: hojeSaoPaulo(),
     aluno: payload.aluno,
     documentacao: payload.documentacao,
+    historico: historicoDoDiploma(resolvido.aluno, resolvido.certificado),
   })
 }

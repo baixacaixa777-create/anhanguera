@@ -78,10 +78,38 @@ if (fs.existsSync(resultadoJs)) {
     'if(!id){\n      return;\n    }'
   )
 
-  // historico: data de emissao do diploma
+  // historico programado: criado = publicacao - 1, emitido = publicacao
   patched = patched.replace(
     "setText('dataCriado', pub || '');",
-    "setText('dataCriado', pub || '');\n      setText('dataEmitido', addDaysFromBrDate(pub, 1));"
+    "setText('dataCriado', addDaysFromBrDate(pub, -1));\n      setText('dataEmitido', pub || '');"
+  )
+
+  // renderiza o historico vindo da API (eventos futuros nao aparecem)
+  patched = patched.replace(
+    'async function load(){',
+    `function escapeHistorico(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m];
+    });
+  }
+
+  function renderHistorico(historico){
+    if(!Array.isArray(historico) || !historico.length) return;
+    const tbody = document.querySelector('.pa-portal-resultado .table tbody');
+    if(!tbody) return;
+    const head = tbody.querySelector('tr');
+    const headHtml = head ? head.outerHTML : '<tr><th>Data</th><th>Status</th><th>Descri\u00e7\u00e3o</th></tr>';
+    tbody.innerHTML = headHtml + historico.map(function(h){
+      return '<tr><td>' + escapeHistorico(h.data) + '</td><td>' + escapeHistorico(h.status) + '</td><td>' + escapeHistorico(h.descricao) + '</td></tr>';
+    }).join('');
+  }
+
+  async function load(){`
+  )
+
+  patched = patched.replace(
+    "setText('dataConsulta', new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR'));",
+    "setText('dataConsulta', new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR'));\n      renderHistorico(data.historico);"
   )
 
   fs.writeFileSync(resultadoJs, patched, 'utf8')
@@ -138,11 +166,52 @@ function patchSelecao(html) {
 }
 
 function patchDiploma(html) {
-  return html.replace(
+  let out = html
+
+  // Historico: linha Emitido
+  out = out.replace(
     '<tr><td id="dataCriado"></td><td>Criado</td><td>Registro inicial do diploma</td></tr>',
     '<tr><td id="dataCriado"></td><td>Criado</td><td>Registro inicial do diploma</td></tr>\n' +
       '<tr><td id="dataEmitido"></td><td>Emitido</td><td>Diploma emitido pela institui\u00e7\u00e3o de ensino</td></tr>'
   )
+
+  // Instituicao emissora / registradora (dados reais - Taquaral, Campinas)
+  let nomeIdx = 0
+  out = out.replace(/>Faculdade Anhanguera de S\u00e3o Paulo</g, () => {
+    nomeIdx += 1
+    return nomeIdx === 1
+      ? '>Faculdade Anhanguera de Campinas \u2013 Unidade III (Taquaral)<'
+      : '>Faculdade Anhanguera de Campinas<'
+  })
+
+  let cnpjIdx = 0
+  out = out.replace(/>04\.310\.392\/0001-46</g, () => {
+    cnpjIdx += 1
+    return cnpjIdx === 1
+      ? '>04.310.392/0065-00<'
+      : '>04.310.392/0001-46<'
+  })
+
+  out = out.replace(/>16452</g, '>4826<')
+
+  out = out.replace(
+    /<span class="pa-endereco-texto">R\.[^<]*<\/span>/,
+    '<span class="pa-endereco-texto">R. Lu\u00eds Ot\u00e1vio, 1313 \u2013 Bloco A \u2013 Sala 2</span>'
+  )
+  out = out.replace(
+    /<span class="pa-endereco-texto">Jardim[^<]*<\/span>/,
+    '<span class="pa-endereco-texto">Taquaral</span>'
+  )
+  out = out.replace(
+    /<span class="pa-endereco-texto">Campinas[^<]*<\/span>/,
+    '<span class="pa-endereco-texto">Campinas - SP</span>'
+  )
+  out = out.replace(
+    /<span class="pa-endereco-texto">13060[^<]*<\/span>/,
+    '<span class="pa-endereco-texto">13087-018</span>'
+  )
+
+  return out
 }
 
 const SUPABASE_BLOCK_START = '<!-- Supabase Client (via CDN) -->'
